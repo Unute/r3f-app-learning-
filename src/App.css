@@ -1,0 +1,71 @@
+.app-container {
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.canvas-container {
+  flex: 1;
+  margin: 0 20px 20px 20px;
+  position: relative;
+  max-height: 520px;
+  height: 100vh;
+  will-change: transform;
+}
+
+.canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 2rem;
+  display: block;
+  border: 2px solid teal;
+}
+
+/* ✅ Добавил стили для UI overlay */
+.ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Важно! Пропускает клики к Canvas */
+  z-index: 10;
+}
+
+.tooltip {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 1.5rem;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  /* Включить клики только для tooltip */
+  display: flex;
+  align-items: center;
+}
+
+.tooltip:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translateX(-50%) scale(1.05);
+  transition: transform 0.2s;
+}
+
+.tooltip-text {
+  margin-right: 10px;
+  cursor: default;
+}
